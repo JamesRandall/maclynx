@@ -1,0 +1,13 @@
+[package]
+name = "lynx-ffi"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "lynx"
+crate-type = ["staticlib"]
+
+[dependencies]
+lynx-core = { path = "../core" }
+serde_json = "1"

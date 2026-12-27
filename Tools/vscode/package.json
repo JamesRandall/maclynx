@@ -1,0 +1,59 @@
+{
+  "name": "maclynx-debug",
+  "displayName": "MacLynx: Atari Lynx debugger",
+  "description": "Debug Atari Lynx programs on MacLynx: breakpoints in your source, stepping forwards and backwards, registers, memory, disassembly and watchpoints.",
+  "version": "0.1.0",
+  "publisher": "AcornPlayground",
+  "license": "GPL-3.0-or-later",
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["Debuggers"],
+  "keywords": ["atari lynx", "65c02", "cc65", "bll", "emulator"],
+  "main": "./extension.js",
+  "activationEvents": ["onDebugResolve:maclynx", "onDebugDynamicConfigurations:maclynx"],
+  "contributes": {
+    "configuration": {
+      "title": "MacLynx",
+      "properties": {
+        "maclynx.server": {
+          "type": "string",
+          "default": "",
+          "description": "Where maclynx-mcp is. Leave it empty to use the one in MacLynx, wherever the app is."
+        }
+      }
+    },
+    "breakpoints": [{ "language": "asm" }, { "language": "ca65" }, { "language": "6502" }, { "language": "c" }],
+    "debuggers": [
+      {
+        "type": "maclynx",
+        "label": "MacLynx (Atari Lynx)",
+        "configurationAttributes": {
+          "launch": {
+            "required": ["program"],
+            "properties": {
+              "program": { "type": "string", "description": "What to run: 65C02 source for MacLynx's own assembler, a program (.o) or a cartridge (.lnx)." },
+              "symbols": { "type": "string", "description": "For a program that's built already: ca65's debugging information (.dbg), which has your source lines, or ld65's labels." },
+              "console": { "type": "string", "enum": ["auto", "lynx1", "lynx2"], "default": "auto", "description": "Which console: the second has stereo sound." },
+              "turn": { "type": "string", "enum": ["auto", "none", "right", "left", "over"], "default": "auto", "description": "Which way the picture's turned, for a console held upright." },
+              "stopOnEntry": { "type": "boolean", "default": false, "description": "Stop at the program's first instruction." },
+              "window": { "type": "boolean", "default": true, "description": "Run in the MacLynx window. Otherwise in a hidden console." }
+            }
+          },
+          "attach": {
+            "properties": {
+              "symbols": { "type": "string", "description": "ca65's .dbg, or ld65's labels, to take names and lines from." },
+              "stopOnEntry": { "type": "boolean", "default": false, "description": "Stop as soon as it's attached." }
+            }
+          }
+        },
+        "initialConfigurations": [
+          { "type": "maclynx", "request": "launch", "name": "Run on MacLynx", "program": "${workspaceFolder}/main.asm" }
+        ],
+        "configurationSnippets": [
+          { "label": "MacLynx: Run 65C02 source", "body": { "type": "maclynx", "request": "launch", "name": "Run on MacLynx", "program": "^\"\\${workspaceFolder}/${1:main.asm}\"" } },
+          { "label": "MacLynx: Run a program, with symbols", "body": { "type": "maclynx", "request": "launch", "name": "Run the program on MacLynx", "program": "^\"\\${workspaceFolder}/${1:build/game.o}\"", "symbols": "^\"\\${workspaceFolder}/${2:build/game.dbg}\"" } },
+          { "label": "MacLynx: Attach to the console in the window", "body": { "type": "maclynx", "request": "attach", "name": "Attach to MacLynx" } }
+        ]
+      }
+    ]
+  }
+}

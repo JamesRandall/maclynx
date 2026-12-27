@@ -1,0 +1,21 @@
+{
+  "fill" : { "linear-gradient" : [ "srgb:0.27000,0.28000,0.31000,1.00000", "srgb:0.09000,0.09500,0.11000,1.00000" ] },
+  "groups" : [
+    {
+      "layers" : [ { "image-name" : "glider.png", "name" : "glider" } ],
+      "shadow" : { "kind" : "neutral", "opacity" : 0.5 },
+      "translucency" : { "enabled" : false, "value" : 0.5 }
+    },
+    {
+      "layers" : [ { "image-name" : "ring.png", "name" : "ring" } ],
+      "shadow" : { "kind" : "neutral", "opacity" : 0.5 },
+      "translucency" : { "enabled" : false, "value" : 0.5 }
+    },
+    {
+      "layers" : [ { "image-name" : "far.png", "name" : "far" } ],
+      "shadow" : { "kind" : "neutral", "opacity" : 0.4 },
+      "translucency" : { "enabled" : false, "value" : 0.5 }
+    }
+  ],
+  "supported-platforms" : { "squares" : [ "macOS" ] }
+}

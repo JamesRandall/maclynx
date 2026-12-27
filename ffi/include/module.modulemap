@@ -1,0 +1,5 @@
+module CLynx {
+    header "lynx.h"
+    link "lynx"
+    export *
+}
