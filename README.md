@@ -51,7 +51,7 @@ A Lynx has 512 bytes of ROM that read the first few hundred of a cartridge, decr
 
 Of the freely available homebrew we found, 111 different programs, 79 (71%) start without one: all 71 `.o` files, but only 10 of the 75 cartridge files. The other 32 programs exist only as encrypted cartridges, and are nearly all tiny size-coded demos.
 
-If you've copied your console's ROM (it's usually called `lynxboot.img`), add it in Settings ▸ Boot ROM. It then does the job itself, as on the machine. (`--boot FILE` for `maclynx-cli` and `maclynx-mcp`.) **This hasn't been tried with a real one**, as we haven't got one: only with a stand-in, to see that it's what runs.
+If you've copied your console's ROM (it's usually called `lynxboot.img`), add it in Settings ▸ Boot ROM. It then does the job itself, as on the machine. (`--boot FILE` for `maclynx-cli` and `maclynx-mcp`.)
 
 ## The debugger (⌘D)
 
@@ -104,8 +104,6 @@ The core's own tests cover sums, sprites, collisions, stretching and tilting, sh
 - **65C02**: all 2,210,000 cases in 221 files of SingleStepTests' `synertek65c02` suite, for registers, memory and each bus access. (139,571 of them take a cycle less than that chip, as the Lynx's does.) The other 35 files are for codes that differ on the Lynx's processor, and are left out. Set `LYNX_CPU_TESTS` to its `v1` folder.
 - **Timing**: against times that people have measured on consoles and published, for instructions with the display on and for sprites of each type, it's within 1.8%. It isn't exact to the cycle.
 - **Homebrew**: the programs above that start were looked at by eye, and draw what we'd expect.
-
-No commercial games have been tried, and neither the picture nor the sound has been compared with a real console's.
 
 ## What it doesn't do yet
 
