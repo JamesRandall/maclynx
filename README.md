@@ -119,3 +119,11 @@ The core's own tests cover sums, sprites, collisions, stretching and tilting, sh
 To the authors of [SingleStepTests](https://github.com/SingleStepTests); to 42Bastian Schick, for new_bll, a great deal of homebrew, and measuring what no document said; to cc65's authors; and to [Gearlynx](https://github.com/drhelius/Gearlynx)'s, whose source settled which way games are turned. None of their code is here. Licences for what is are in `Licences/`.
 
 MacLynx is free under the GPL, version 3 or later. Atari and Lynx are other people's trademarks, and they have nothing to do with this.
+
+## Licensing
+
+This project is publicly distributed under the GNU General Public License, version 3 or later.
+
+James Randall, as copyright holder, retains the right to distribute and license his original code under alternative terms, including incorporation into proprietary commercial products published under the Playable Things brand.
+
+Third-party components remain subject to their respective licences. This statement does not alter the rights granted to recipients under the GNU General Public License.
