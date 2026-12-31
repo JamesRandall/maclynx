@@ -62,7 +62,7 @@ In `Apps/MacLynx/Linux`:
 ## What's different from the Mac
 
 - **Shortcuts** use Ctrl where the Mac uses ⌘: Ctrl+O, Ctrl+P, and so on (menu ▸ Keyboard Shortcuts). Hardware is Ctrl+Shift+H.
-- **Updates.** There's no Sparkle: Check for Updates asks GitHub for the latest release and, if it's newer, offers its page.
+- **Updates.** There's no Sparkle, and nothing installs itself. Once a day the app asks GitHub for the latest release, and shows a notification if it's newer, which opens its page; Settings ▸ General turns that off. Check for Updates asks there and then.
 - **Files.** `.lyx` belongs to LyX's documents here, and `.o` to compilers, so Files doesn't offer MacLynx for them. They open from the app, by a drop on its window, or by name: `maclynx game.o`.
 - Movies keep the picture's own shape, upright if it is.
 
