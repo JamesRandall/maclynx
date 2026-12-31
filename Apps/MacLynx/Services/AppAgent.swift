@@ -1,7 +1,7 @@
 import Foundation
 import LynxAgent
 import LynxKit
-import SwiftUI
+import Observation
 
 /// What agents have done here.
 @MainActor @Observable

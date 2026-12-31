@@ -1,0 +1,6 @@
+Description: Atari Lynx emulator
+ MacLynx emulates both models of the Atari Lynx, and turns the picture for
+ games that are held on their end. It has a game library, save states and
+ rewind, a debugger that steps backwards, windows that look inside the
+ hardware, and an MCP server for AI agents (maclynx-mcp). Most cartridges
+ need the console's own boot ROM, which isn't included.

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The files MacLynx opens, for the desktop's file manager. (.lyx is a LyX document's too, and .o any compiler's, so those are opened from MacLynx.) -->
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-atari-lynx-rom">
+    <comment>Atari Lynx ROM</comment>
+    <glob pattern="*.lnx"/>
+  </mime-type>
+  <mime-type type="application/x-maclynx-state">
+    <comment>MacLynx save state</comment>
+    <generic-icon name="application-x-generic"/>
+    <glob pattern="*.maclynxstate"/>
+  </mime-type>
+</mime-info>

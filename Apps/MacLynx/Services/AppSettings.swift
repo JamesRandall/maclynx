@@ -1,6 +1,6 @@
 import Foundation
 import LynxKit
-import SwiftUI
+import Observation
 
 /// What Settings remembers.
 @MainActor @Observable
@@ -10,7 +10,11 @@ final class AppSettings {
     nonisolated static let selfTestFolder: URL? = ProcessInfo.processInfo.environment["MACLYNX_SELFTEST"].map { URL(fileURLWithPath: $0) }
     nonisolated static var isSelfTest: Bool { selfTestFolder != nil }
     nonisolated(unsafe) static let store: UserDefaults = {
+        #if os(Linux)
+        guard isSelfTest else { return KeptDefaults(suiteName: nil)! }
+        #else
         guard isSelfTest else { return .standard }
+        #endif
         let d = UserDefaults(suiteName: "com.accidentalfish.maclynx.selftest")!
         d.removePersistentDomain(forName: "com.accidentalfish.maclynx.selftest")
         return d
@@ -72,8 +76,12 @@ final class AppSettings {
 
     /// Something that comes with the app: in its Resources, or in the source tree's.
     nonisolated static func resource(_ name: String) -> URL? {
+        #if os(Linux)
+        Files.shared(name, source: "resources/" + name)
+        #else
         [Bundle.main.resourceURL, URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("../../../resources").standardized]
             .compactMap { $0?.appendingPathComponent(name) }.first { FileManager.default.fileExists(atPath: $0.path) }
+        #endif
     }
 }
 
